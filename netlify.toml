@@ -5,12 +5,22 @@
 
 [build.environment]
   NODE_VERSION = "22"
-  # react-scripts 4 uses webpack 4, which needs the legacy OpenSSL provider on Node 17+.
-  NODE_OPTIONS = "--openssl-legacy-provider"
-  # CRA treats lint warnings as errors when CI=true.
-  CI = "false"
 
-# The app uses client-side routes (/examples), so unknown paths serve index.html.
+# One canonical address (reliability standard items 1-2): every other public host
+# forwards to rcv.jonashw.dev. Deploy previews use their own hostnames and are untouched.
+[[redirects]]
+  from = "https://ranked-choice-voting-simulator.netlify.app/*"
+  to = "https://rcv.jonashw.dev/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ranked-choice-voting-simulator.jonashw.dev/*"
+  to = "https://rcv.jonashw.dev/:splat"
+  status = 301
+  force = true
+
+# The app uses client-side routes (/examples/...), so unknown paths serve index.html.
 [[redirects]]
   from = "/*"
   to = "/index.html"

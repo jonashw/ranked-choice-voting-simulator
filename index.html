@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ranked Choice Voting Simulator</title>
+    <meta name="description" content="See how ranked choice voting counts ballots, round by round: simulate elections, or replay real ones like Maine 2018 and Alaska 2022." />
+    <meta name="theme-color" content="#ebeef1" />
+    <link rel="canonical" href="https://rcv.jonashw.dev/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script>
+      // Theme contract shared with jonashw.dev: ?theme= for one visit, else saved choice, else the device.
+      (function () {
+        var t = null;
+        try {
+          var q = new URLSearchParams(location.search).get('theme');
+          t = q === 'light' || q === 'dark' ? q : localStorage.getItem('jw-theme');
+        } catch (e) {}
+        if (t === 'light' || t === 'dark') {
+          document.documentElement.setAttribute('data-theme', t);
+          document.querySelector('meta[name=theme-color]').content = t === 'dark' ? '#1f2327' : '#ebeef1';
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <noscript>The simulator needs JavaScript to count ballots.</noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
